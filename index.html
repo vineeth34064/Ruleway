@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Roadwise brings together GPS ride alerts, mapped public parking, trip history and traffic rules for riders in India.">
+  <meta name="theme-color" content="#f6f9f6">
+  <title>Roadwise | Ride with better information</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ico-road" viewBox="0 0 24 24"><path d="M7 3 3 21M17 3l4 18M12 3v3m0 4v4m0 4v3"/></symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="ico-diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="ico-speed" viewBox="0 0 24 24"><path d="M4.6 18a9 9 0 1 1 14.8 0zM12 14l4-5M8 14H6m12 0h-2"/></symbol>
+    <symbol id="ico-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="ico-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5m4-1v5l3 2"/></symbol>
+    <symbol id="ico-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 4h6m-6 4h6"/></symbol>
+    <symbol id="ico-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="ico-nav" viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8z"/></symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8 12 3 3 5-5"/></symbol>
+    <symbol id="ico-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-width header-inner">
+      <a class="wordmark" href="/" aria-label="Roadwise home"><span class="brand-mark"><svg aria-hidden="true"><use href="#ico-road"/></svg></span>Roadwise<span class="brand-period">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button button-header" href="/app.html">Open Roadwise <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="hero site-width" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> For riders in India</p>
+        <h1 id="hero-title">Ride with better <em>information.</em></h1>
+        <p class="hero-description">Get spoken alerts for mapped speed limits and possible wrong-way travel. Find public parking and keep your trip history close.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/app.html">Open Ride Monitor <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+          <a class="button button-quiet" href="#how-it-works"><svg aria-hidden="true"><use href="#ico-play"/></svg> See how it works</a>
+        </div>
+        <p class="hero-note"><svg aria-hidden="true"><use href="#ico-shield"/></svg> Set up while parked</p>
+      </div>
+      <figure class="hero-visual">
+        <img src="assets/western-ghats.webp" width="1400" height="933" alt="A winding road through green hills in the Western Ghats" fetchpriority="high">
+        <figcaption class="example-alert">
+          <span class="alert-icon"><svg aria-hidden="true"><use href="#ico-sound"/></svg></span>
+          <span><small>Example voice alert</small><strong>Above the mapped speed limit</strong></span>
+          <span class="example-limit" aria-label="40 kilometres per hour">40</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="feature-section" id="features" aria-labelledby="features-title">
+      <div class="site-width">
+        <div class="section-head">
+          <div><p class="eyebrow">Roadwise features</p><h2 id="features-title">Before, during and after your ride.</h2></div>
+          <p>Check what’s ahead, hear alerts where the map supports them, and review your trip when you’ve parked.</p>
+        </div>
+        <div class="features">
+          <a class="feature" href="/app.html">
+            <span class="feature-icon"><svg aria-hidden="true"><use href="#ico-speed"/></svg></span>
+            <h3>Speed and direction</h3>
+            <p>Compare your GPS speed with mapped limits. Get warnings for possible wrong-way travel when there’s a reliable match.</p>
+            <span class="feature-link">Ride Monitor <svg aria-hidden="true"><use href="#ico-diagonal"/></svg></span>
+          </a>
+          <a class="feature" href="/app.html#parking">
+            <span class="feature-icon"><svg aria-hidden="true"><use href="#ico-pin"/></svg></span>
+            <h3>Public parking</h3>
+            <p>See nearby mapped parking and check listed fees or hours before you arrive.</p>
+            <span class="feature-link">Find parking <svg aria-hidden="true"><use href="#ico-diagonal"/></svg></span>
+          </a>
+          <a class="feature" href="/app.html#history">
+            <span class="feature-icon"><svg aria-hidden="true"><use href="#ico-history"/></svg></span>
+            <h3>Travel history</h3>
+            <p>Review recent routes, distances, peak speeds and alerts saved in your browser.</p>
+            <span class="feature-link">View travel history <svg aria-hidden="true"><use href="#ico-diagonal"/></svg></span>
+          </a>
+          <a class="feature" href="/app.html#documents">
+            <span class="feature-icon"><svg aria-hidden="true"><use href="#ico-file"/></svg></span>
+            <h3>Vehicle documents</h3>
+            <p>Keep personal copies on this device and open official issuer records for verification.</p>
+            <span class="feature-link">Open documents <svg aria-hidden="true"><use href="#ico-diagonal"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="walkthrough site-width" id="how-it-works" aria-labelledby="workflow-title">
+      <div class="walkthrough-heading">
+        <p class="eyebrow">How it works</p>
+        <h2 id="workflow-title">From setup to trip review.</h2>
+        <p>Try a simulated ride before deciding when to use live monitoring.</p>
+        <a class="button button-primary" href="/app.html#ride-sim">Open parked simulation <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+      </div>
+      <ol class="steps">
+        <li><span class="step-icon"><svg aria-hidden="true"><use href="#ico-play"/></svg></span><div><h3>Try the alerts while parked</h3><p>See a sample ride and hear speed and direction warnings without sharing your location.</p></div></li>
+        <li><span class="step-icon"><svg aria-hidden="true"><use href="#ico-nav"/></svg></span><div><h3>Start GPS where permitted</h3><p>Enable location before setting off. Keep Ride Monitor visible where permitted for updates.</p></div></li>
+        <li><span class="step-icon"><svg aria-hidden="true"><use href="#ico-history"/></svg></span><div><h3>Review after you arrive</h3><p>End your ride to save the route and alerts, then open Travel History to review them.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="details-section" id="faq" aria-labelledby="faq-title">
+      <div class="site-width details-layout">
+        <div class="details-intro">
+          <p class="eyebrow">Know before you go</p>
+          <h2 id="faq-title">Your questions, answered.</h2>
+          <p>Browse the India and Karnataka traffic rules and the source documents behind the app.</p>
+          <a class="inline-link" href="/app.html#rules">Explore the rulebook <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+        </div>
+        <div class="details-list">
+          <details>
+            <summary>How accurate are the alerts?</summary>
+            <p>Speed and direction alerts depend on GPS quality and OpenStreetMap coverage. Roadwise estimates the side of a two-way road only when location and road geometry support it. Follow posted signs and traffic directions.</p>
+          </details>
+          <details>
+            <summary>Can I use Roadwise while riding?</summary>
+            <p>Set up while parked and follow local phone-use rules. In Karnataka, the supplied Rule 230-A requires a solo driver to switch off their phone during the journey. You can still explore the parked simulation.</p>
+          </details>
+          <details>
+            <summary>Does parking show live availability?</summary>
+            <p>Roadwise lists mapped public parking, with fees and hours where available. Space availability and access can change. Check posted restrictions when you arrive.</p>
+          </details>
+          <details>
+            <summary>Where are my trips and documents stored?</summary>
+            <p>Trip history and document copies are saved in your browser on this device. Map lookups use your approximate area. For document checks, use issuer records from DigiLocker or mParivahan where accepted.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-width footer-inner">
+      <a class="wordmark" href="/" aria-label="Roadwise home"><span class="brand-mark"><svg aria-hidden="true"><use href="#ico-road"/></svg></span>Roadwise<span class="brand-period">.</span></a>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors</a>
+      <a class="footer-cta" href="/app.html">Open Roadwise <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
