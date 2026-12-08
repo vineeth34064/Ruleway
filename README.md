@@ -1,5 +1,7 @@
 # Ruleway
 
+![Roadwise landing page showing the ride monitor link and feature cards](docs/screenshots/landing.webp)
+
 Smart Traffic Regulation Application
 
 Roadwise is the rider-facing app in this repository. It includes GPS ride
