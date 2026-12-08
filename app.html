@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ride Monitor | Roadwise</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script defer src="rulebook.js"></script>
+<script defer src="trip.js"></script>
+<script type="module" src="ride.js"></script>
+<script type="module" src="wallet.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="road" viewBox="0 0 24 24"><path d="M7 3 3 21M17 3l4 18M12 3v3m0 4v4m0 4v3"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1v14"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5m-14 0h14l2 2v5H3v-5zm0 7v2m14-2v2M7 15h1m8 0h1"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="nav" viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8z"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8 12 3 3 5-5"/></symbol>
+<symbol id="park" viewBox="0 0 24 24"><path d="M8 20V4h6a4 4 0 0 1 0 8H8"/></symbol>
+<symbol id="light" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="4"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="17" r="1"/></symbol>
+</svg>
+<aside class="sidebar">
+<a href="/" class="brand brand-home" aria-label="Roadwise home"><span class="brand-icon"><svg aria-hidden="true"><use href="#road"/></svg></span>Roadwise<span class="brand-dot">.</span></a>
+<nav aria-label="Main navigation">
+<button data-page="ride" aria-current="page"><svg><use href="#nav"/></svg>Ride monitor</button>
+<button data-page="history"><svg><use href="#road"/></svg>Travel history</button>
+<button data-page="parking"><svg><use href="#park"/></svg>Parking</button>
+<button data-page="documents"><svg><use href="#book"/></svg>Documents</button>
+<button data-page="rules"><svg><use href="#shield"/></svg>Rulebook</button>
+<button data-page="trip"><svg><use href="#check"/></svg>Trip check</button>
+<button data-page="vehicle"><svg><use href="#car"/></svg>My vehicle</button>
+</nav>
+<div class="sidebar-note"><svg><use href="#shield"/></svg><div><strong>Private by design</strong><small>History and files on this device</small></div></div>
+</aside>
+<div class="shell">
+<header><span id="breadcrumb">Ride monitor</span><span class="location"><svg><use href="#pin"/></svg> India <span class="sample">GPS when enabled</span></span></header>
+<main>
+<section id="ride" class="page">
+<div class="intro"><div><h1>Ride monitor</h1><p>Start once while parked. Get spoken alerts when a reliable map match detects a problem.</p></div><div class="ride-actions"><button class="secondary" id="ride-sim">Try parked simulation</button><button class="primary" id="ride-start"><svg><use href="#nav"/></svg> Start GPS ride</button></div></div>
+<div class="ride-layout">
+<article class="card road-card live-map-card">
+<div class="card-head"><div><h2 id="ride-road">Your ride</h2><p id="ride-map-status">Central Bengaluru · OpenStreetMap</p></div><span class="pill" id="ride-mode">Ready</span></div>
+<div class="map-views" aria-label="Road view controls">
+<div class="map-view-switch" role="group" aria-label="Map style">
+<button type="button" id="view-map" aria-pressed="true">Map</button>
+<button type="button" id="view-satellite" aria-pressed="false">Satellite</button>
+<button type="button" id="view-photos" aria-pressed="false">Road photos</button>
+</div>
+<a class="text-button map-street-link" id="view-street" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=12.9775%2C77.5995" target="_blank" rel="noopener noreferrer">Open Street View <span aria-hidden="true">↗</span></a>
+</div>
+<div id="osm-map" class="osm-map" role="region" aria-label="Interactive road map" aria-describedby="osm-map-help" tabindex="0">
+<div class="osm-tiles" aria-hidden="true"></div>
+<canvas id="ride-map" aria-hidden="true"></canvas>
+<div class="osm-controls" aria-label="Map controls"><button id="map-zoom-in" type="button" aria-label="Zoom in">+</button><button id="map-zoom-out" type="button" aria-label="Zoom out">−</button><button id="map-recenter" type="button" aria-label="Recenter map"><svg><use href="#pin"/></svg></button></div>
+<span class="osm-tile-notice" role="status">Loading OpenStreetMap…</span>
+</div>
+<figure id="road-photo-view" class="road-photo-view" hidden>
+<div class="road-photo-frame" id="road-photo-frame">
+<p id="road-photo-status" role="status">Loading nearby road photos…</p>
+</div>
+<figcaption id="road-photo-caption" hidden>
+<span id="road-photo-meta"></span>
+<span><a id="road-photo-source" href="https://kartaview.org/" target="_blank" rel="noopener">KartaView contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span>
+</figcaption>
+<p class="map-help">Historical street photos show the road as it looked when photographed. For a panorama, open Street View while parked.</p>
+</figure>
+<p class="map-help" id="osm-map-help">While parked, tap to zoom out or open Street View for the area in view. Recenter to follow GPS.</p>
+<div class="map-foot"><span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a><span id="satellite-credits" hidden> · Imagery © <a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noopener">Esri, Vantor, Earthstar Geographics, and the GIS User Community</a></span></span><button class="text-button" data-page="parking">Find parking <svg><use href="#arrow"/></svg></button></div>
+</article>
+<div class="side-stack">
+<article class="card panel ride-speed-card">
+<h2>Speed and direction</h2>
+<div class="ride-metrics"><div><strong id="ride-speed">—</strong><small>GPS speed · km/h</small></div><div><strong id="ride-limit">—</strong><small>Mapped limit · km/h</small></div></div>
+<p class="ride-indicator" id="ride-speed-state">Speed monitoring idle</p>
+<p class="ride-indicator" id="ride-direction">One-way direction check idle</p>
+<div class="road-side-panel"><h3>Side of road</h3><p class="ride-indicator" id="ride-side">Waiting for a ride</p><p id="ride-side-detail">India uses left-hand traffic.</p></div>
+</article>
+<article class="card panel ride-alert-card">
+<h2>Ride alerts</h2><p id="ride-alert" class="ride-message" role="status">Voice alerts are ready when supported by your browser.</p>
+<div class="ride-totals"><span><strong id="ride-distance">0.0 km</strong> recorded</span><span><strong id="ride-alert-count">0</strong> alerts</span></div>
+</article>
+</div></div>
+<p class="source">Keep this page visible for GPS updates. Map coverage varies. Road-side estimates require precise GPS and usable road geometry. Treat warnings as advisory and follow posted signs.</p>
+</section>
+<section id="history" class="page" hidden>
+<div class="intro"><div><h1>Travel history</h1><p>Review recent GPS trips, distances and alert events on this device.</p></div><button class="secondary" id="clear-history" hidden>Clear history</button></div>
+<div id="ride-history"></div>
+</section>
+<section id="parking" class="page" hidden>
+<div class="intro"><div><h1>Find parking</h1><p>Look up public mapped parking using your location while safely parked.</p></div><div class="ride-actions"><button class="secondary" id="parking-bengaluru">Browse central Bengaluru</button><button class="primary" id="parking-locate"><svg><use href="#pin"/></svg> Find near me</button></div></div>
+<article class="card panel"><h2>Public parking sites</h2><p id="parking-status" role="status">Choose your location or browse central Bengaluru.</p><div id="parking-results"></div><p class="source">Check entrance signs for vehicle restrictions, hours and fees. Live space availability and legal access at a particular time are unverified. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p></article>
+</section>
+<section id="documents" class="page" hidden>
+<div class="intro"><div><h1>Vehicle documents</h1><p>Keep copies handy and open official documents when requested.</p></div></div>
+<div class="vehicle-grid">
+<article class="card panel">
+<h2>Document wallet</h2><p>PDFs and photos stay in this browser. Only add your own files on a trusted device.</p>
+<form id="wallet-form" class="wallet-form"><label>Document type<select id="wallet-type"><option>Driving licence</option><option>Registration certificate</option><option>Insurance certificate</option><option>Pollution Under Control certificate</option><option>Fitness certificate</option><option>Transport permit</option><option>Other document</option></select></label><label>Choose a PDF, JPEG or PNG<input type="file" id="wallet-file" accept=".pdf,.jpg,.jpeg,.png" required></label><button class="primary" type="submit">Save on this device</button></form>
+<p id="wallet-status" role="status"></p><div id="wallet-list"></div>
+</article>
+<article class="card panel">
+<h2>Official verification</h2><p>For an enforcement check, use issuer records from DigiLocker or mParivahan where accepted. Files you add here are personal copies and carry no issuer verification from Roadwise.</p>
+<div class="official-links"><a class="secondary" href="https://www.digilocker.gov.in/" rel="noopener" target="_blank">Open DigiLocker</a><a class="secondary" href="https://parivahan.gov.in/" rel="noopener" target="_blank">Open Parivahan / mParivahan</a></div>
+</article>
+</div></section>
+<section id="dashboard" class="page" hidden>
+<div class="intro"><div><h1>Drive with confidence.</h1><p>Review India and Karnataka traffic rules before you set off.</p></div><button class="primary" data-page="trip"><svg><use href="#shield"/></svg> Check my trip</button></div>
+<p class="parked-notice"><strong>Use Roadwise while parked.</strong> Karnataka Rule 230-A restricts phone use while driving. It requires solo drivers to switch off their phones during the journey. <a class="text-button" href="sources/kmvr.pdf#page=94" target="_blank" rel="noopener">Read Rule 230-A (PDF)</a></p>
+<div class="dashboard-grid">
+<article class="card road-card">
+<div class="card-head"><div><h2>Road overview</h2><p>Central Bengaluru · Illustrative zones</p></div><span class="pill"><i></i><span id="map-status">Demo route</span></span></div>
+<div class="map" id="map" role="img" aria-label="Illustrative map of a route in central Bengaluru">
+<canvas id="map-art" width="840" height="390" aria-hidden="true"></canvas>
+<span class="map-label cubbon">CUBBON PARK</span><span class="map-label road-label">M G ROAD</span><span class="map-label stadium">CHINNASWAMY<br>STADIUM</span>
+<div class="map-pin speed-pin">40</div><div class="map-pin parking-pin">P</div><div class="position"><svg><use href="#nav"/></svg></div>
+<div class="map-key"><span><i></i> Demo route</span><span><b>40</b> Sample speed limit</span></div>
+</div>
+<div class="map-foot"><svg><use href="#pin"/></svg><span>Demo route near Cubbon Park</span><button class="text-button" id="drive"><svg><use href="#nav"/></svg> Start parked demo</button></div>
+</article>
+<div class="side-stack">
+<article class="card speed-card"><div class="card-head"><div><h2>Speed monitor</h2><p>Demo telemetry</p></div><svg class="muted-icon"><use href="#nav"/></svg></div>
+<div class="speed-reading"><div class="gauge"><div><strong id="speed">0</strong><small>km/h</small></div></div><div class="limit"><span>40</span><small>Sample limit</small></div></div>
+<div class="speed-status" id="speed-status"><svg><use href="#check"/></svg><span>Ready to start</span></div></article>
+<article class="card alerts"><div class="card-head"><div><h2>Road alerts</h2><p>Along the demo route</p></div><svg class="muted-icon"><use href="#bell"/></svg></div><div id="alert-list"></div><label class="voice"><input id="voice" type="checkbox"> Parked demo voice alerts</label></article>
+</div>
+</div>
+<div class="shortcut-grid">
+<button class="card shortcut" data-page="rules"><span class="tile teal"><svg><use href="#book"/></svg></span><span><strong>Traffic rulebook</strong><small>Review everyday driving rules</small></span><svg class="shortcut-arrow"><use href="#arrow"/></svg></button>
+<button class="card shortcut" data-page="vehicle"><span class="tile blue"><svg><use href="#car"/></svg></span><span><strong>Vehicle checklist</strong><small>Get ready before you leave</small></span><svg class="shortcut-arrow"><use href="#arrow"/></svg></button>
+</div>
+</section>
+<section id="trip" class="page" hidden>
+<div class="intro"><div><h1>Check my trip</h1><p>Use this while parked. Review the reminders that apply before you set off.</p></div></div>
+<div class="trip-layout">
+<article class="card panel trip-setup">
+<h2>Trip details</h2>
+<div class="trip-fields">
+<label>Vehicle<select id="trip-vehicle"><option value="car">Private car</option><option value="motorcycle">Motorcycle</option><option value="passenger">Passenger transport</option><option value="goods">Goods vehicle</option><option value="cycle">Bicycle</option></select></label>
+<label>Area<select id="trip-area"><option value="ka">Karnataka</option><option value="india">Elsewhere in India</option></select></label>
+<label>Travel party<select id="trip-party"><option value="solo">Travelling alone</option><option value="group">With someone else</option></select></label>
+</div>
+<fieldset class="trip-options"><legend>Conditions on this trip</legend>
+<label><input id="trip-night" type="checkbox"> Night or poor visibility</label>
+<label><input id="trip-towing" type="checkbox"> Trailer or projecting load</label>
+<label><input id="trip-hazard" type="checkbox"> Dangerous or hazardous goods</label>
+</fieldset>
+<p class="source">Check current local orders and route signs for restrictions specific to this trip.</p>
+</article>
+<article class="card panel trip-review">
+<div class="trip-progress-head"><div><h2>Trip reminders</h2><p role="status" id="trip-progress"></p></div><button class="secondary" id="trip-refresh">New trip</button></div>
+<progress id="trip-meter" value="0" max="1" aria-label="Trip reminders reviewed"></progress>
+<p class="trip-state" id="trip-state"></p>
+<button class="secondary" id="trip-audio">Read pending reminders aloud</button>
+<div id="trip-reminders"></div>
+</article>
+</div>
+</section>
+<section id="rules" class="page" hidden>
+<div class="intro"><div><h1>Traffic rulebook</h1><p>Driver guidance for India and Karnataka, with references to all four supplied documents.</p></div></div>
+<div class="rule-controls"><label for="rule-search">Search driver guides</label><input id="rule-search" type="search" placeholder="Try parking, helmet or speed"></div>
+<div id="rule-list" class="rule-grid"></div>
+<article class="card panel source-panel">
+<h2>Search the four source PDFs</h2>
+<p>Includes all 489 PDF pages, with schedules, forms, and amendments as printed in the supplied editions. Open the PDFs for tables and graphics. Check current amendments and local orders before relying on these copies.</p>
+<div id="source-catalog" class="source-catalog"></div>
+<div class="source-controls">
+<label>Search PDF text<input id="source-search" type="search" placeholder="Try 230-A, national permit or registration"></label>
+<label>Document<select id="source-filter"><option value="">All four documents</option></select></label>
+</div>
+<div id="source-results" aria-live="polite"></div>
+</article>
+</section>
+<section id="vehicle" class="page" hidden>
+<div class="intro"><div><h1>My vehicle</h1><p>Check your vehicle and documents while parked.</p></div></div>
+<div class="vehicle-grid">
+<article class="card panel"><h2>Pre-drive checklist</h2><p id="check-progress" aria-live="polite"></p><div id="checklist"></div><button class="secondary" id="reset">Reset checklist</button></article>
+<article class="card panel"><span class="tile blue"><svg><use href="#car"/></svg></span><h2>Vehicle integration</h2><p>Preview simulated speed readings while parked.</p><p class="integration-status" id="integration-status">Vehicle demo idle</p><button class="primary" id="vehicle-demo">Start vehicle demo</button><p class="source">Live telemetry requires a supported vehicle connection. Any driving interface must respect applicable phone-use restrictions.</p></article>
+</div>
+</section>
+</main>
+</div>
+<dialog id="ride-consent" aria-labelledby="ride-consent-title">
+<form method="dialog">
+<h2 id="ride-consent-title">Start GPS monitoring</h2>
+<p>Set up while parked. Keep this page visible during monitoring where phone use is permitted. Roadwise loads map tiles for the area you view and saves trip details in this browser. See <a href="sources/kmvr.pdf#page=94" target="_blank" rel="noopener">Karnataka Rule 230-A</a> for phone restrictions.</p>
+<label class="ride-consent-label">Phone use during this ride<select id="ride-phone-use"><option value="">Choose how you’ll use Roadwise</option><option value="passenger">A passenger will operate the phone</option><option value="permitted">I’m outside Karnataka and hands-free monitoring is permitted</option><option value="solo">I’m travelling alone in Karnataka</option></select></label>
+<p id="ride-consent-note" role="status"></p>
+<div class="dialog-actions"><button class="secondary" value="cancel" autofocus>Cancel</button><button class="primary" id="ride-consent-start" value="start" disabled>Enable GPS</button></div>
+</form></dialog>
+<dialog id="parked-confirmation" aria-labelledby="parked-title">
+<form method="dialog">
+<h2 id="parked-title">Are you parked?</h2>
+<p>Only run the simulation while safely parked. In Karnataka, the supplied Rule 230-A requires solo drivers to switch off their phones during the journey.</p>
+<div class="dialog-actions"><button class="secondary" value="cancel" autofocus>Cancel</button><button class="primary" value="parked">I’m parked</button></div>
+</form>
+</dialog>
+<div class="sr-only" id="announce" role="status"></div>
+</body>
+</html>
